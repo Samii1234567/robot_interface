@@ -1,3 +1,4 @@
+# Plik launch uruchamiający wezly sterowania i dashboardu
 from launch import LaunchDescription
 from launch_ros.actions import Node
 
