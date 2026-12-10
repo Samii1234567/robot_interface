@@ -1,3 +1,4 @@
+# Węzeł do sterowania robotem poprzez klikanie w oknie OpenCV
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
