@@ -41,7 +41,7 @@ Plik `launch/project_launch.py` uruchamia oba węzły równocześnie i nadpisuje
 
 ---
 
-## Struktura projektu
+## Struktura projektu 
 
 ```text
 robot_interface/
@@ -57,3 +57,22 @@ robot_interface/
 ├── setup.cfg
 ├── setup.py                       # Konfiguracja instalacji i punktów wejścia (entry_points)
 └── README.md                      # Dokumentacja projektu
+
+```
+
+---
+
+## Instalacja
+
+1. Sklonuj repozytorium do katalogu `src` swojego workspace'u ROS2:
+   ```bash
+   cd ~/ros2_ws/src
+   git clone https://github.com/Samii1234567/robot_interface.git
+   ```
+
+2. Zbuduj pakiet i odśwież środowisko:
+   ```bash
+   cd ~/ros2_ws
+   colcon build --packages-select robot_interface
+   source install/setup.bash
+   ```
