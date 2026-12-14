@@ -62,26 +62,57 @@ robot_interface/
 
 ---
 
-## Instalacja
+## Instalacja i uruchomienie w symulacji (Gazebo)
 
-1. Sklonuj repozytorium do katalogu `src` swojego workspace'u ROS2:
-   ```bash
-   cd ~/ros2_ws/src
-   git clone https://github.com/Samii1234567/robot_interface.git
-   ```
+Poniższa instrukcja zakłada uruchomienie projektu od zera na systemie Ubuntu z zainstalowanym ROS2 oraz symulatorem Gazebo.
 
-2. Zbuduj pakiet i odśwież środowisko:
-   ```bash
-   cd ~/ros2_ws
-   colcon build --packages-select robot_interface
-   source install/setup.bash
-   ```
+### 1. Instalacja wymaganych zależności
+Otwórz terminal (`Ctrl + Alt + T`) i zainstaluj `git` oraz wymagane biblioteki Pythona:
 
-## Uruchomienie
+```bash
+sudo apt update && sudo apt install -y git python3-opencv python3-matplotlib python3-numpy
+```
 
-1. Uruchom sterownik robota FossBot (lub jego symulację) w pierwszym terminalu.
-2. W drugim terminalu załaduj środowisko i uruchom interfejs sterowania wraz z dashboardem:
+### 2. Pobranie repozytorium i zbudowanie pakietu
+W tym samym terminalu utwórz przestrzeń roboczą ROS2, sklonuj repozytorium i zbuduj paczkę `robot_interface`:
+
+```bash
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws/src
+git clone [https://github.com/Samii1234567/robot_interface.git](https://github.com/Samii1234567/robot_interface.git)
+cd ~/ros2_ws
+colcon build --packages-select robot_interface
+```
+
+Po zakończeniu budowania w terminalu powinien pojawić się komunikat `Summary: 1 package finished`.
+
+### 3. Uruchomienie symulacji robota w Gazebo (Terminal 1)
+Uruchom symulację robota FossBot (nie zamykaj tego terminala — będzie działał w tle):
+
+```bash
+ros2 launch fossbot_sim simulation.launch.py
+```
+
+> **Wskazówka:** Jeśli na danym komputerze paczka symulatora ma inną nazwę, sprawdź ją komendą:
+> ```bash
+> ros2 pkg list | grep -i fossbot
+> ```
+
+Poczekaj, aż otworzy się okno Gazebo z załadowanym modelem robota.
+
+### 4. Uruchomienie interfejsu sterowania i dashboardu (Terminal 2)
+Otwórz **drugie okno terminala** (`Ctrl + Alt + T`), załaduj środowisko zbudowanej paczki i uruchom plik launch:
 
 ```bash
 source ~/ros2_ws/install/setup.bash
 ros2 launch robot_interface project_launch.py
+```
+
+Po chwili otworzą się dwa okna:
+* **Sterowanie Robotem** – czarne okno ze strefami `DO PRZODU` (góra) i `DO TYLU` (dół).
+* **Dashboard Robota** – okno z wykresem prędkości liniowej oraz licznikiem pozycji.
+
+### 5. Sterowanie i zamykanie
+* **Sterowanie:** Klikaj lewym przyciskiem myszy powyżej linii środkowej w oknie sterowania, aby jechać do przodu, lub poniżej, aby jechać do tyłu. Robot w Gazebo zacznie się poruszać, a dashboard będzie aktualizował odczyty na żywo.
+* **Zamykanie:** Kliknij w okno sterowania i wciśnij klawisz `q`, a następnie zamknij procesy w obu terminalach skrótem `Ctrl + C`.
+* **Rozwiązywanie problemów:** Jeśli wykres na dashboardzie reaguje, ale robot w Gazebo stoi w miejscu, sprawdź komendą `ros2 topic list`, czy symulator nasłuchuje dokładnie na topiku `/cmd_vel`.
