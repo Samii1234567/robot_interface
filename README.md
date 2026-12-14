@@ -66,11 +66,20 @@ robot_interface/
 
 Poniższa instrukcja pokazuje krok po kroku, jak uruchomić projekt razem z symulatorem **FOSSBotEduSim** w środowisku Docker używanym w laboratorium.
 
-### 1. Uruchomienie kontenera FOSSBotEduSim (Terminal 1 – host)
-Jeśli kontener nie jest jeszcze uruchomiony, przejdź na komputerze (hoście) do sklonowanego repozytorium `FOSSBotEduSim` i wystartuj kontener:
+### 1. Pobranie i uruchomienie kontenera FOSSBotEduSim (Terminal 1 – host)
+Jeśli na komputerze nie ma jeszcze symulatora `FOSSBotEduSim`, sklonuj jego repozytorium i zbuduj obraz Dockera (pierwsze budowanie trwa zazwyczaj 15–25 minut):
 
 ```bash
+git clone [https://github.com/LRMPUT/FOSSBotEduSim.git](https://github.com/LRMPUT/FOSSBotEduSim.git)
 cd FOSSBotEduSim
+bash build_image.sh
+```
+
+*(Jeśli repozytorium i obraz `ros2_fossbot_edu` są już na komputerze, przejdź od razu do katalogu `FOSSBotEduSim` i pomiń `build_image.sh`).*
+
+Następnie uruchom kontener:
+
+```bash
 bash start_container.sh
 ```
 
