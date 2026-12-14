@@ -76,3 +76,12 @@ robot_interface/
    colcon build --packages-select robot_interface
    source install/setup.bash
    ```
+
+## Uruchomienie
+
+1. Uruchom sterownik robota FossBot (lub jego symulację) w pierwszym terminalu.
+2. W drugim terminalu załaduj środowisko i uruchom interfejs sterowania wraz z dashboardem:
+
+```bash
+source ~/ros2_ws/install/setup.bash
+ros2 launch robot_interface project_launch.py
